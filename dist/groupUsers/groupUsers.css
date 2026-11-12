@@ -17,25 +17,26 @@ button:hover {
   background-color: #388e3c;
 }
 
-#table-details {
+
+table {
   overflow-x: auto;
 }
-#table-details table {
+table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 24px;
 }
-#table-details table th,
-#table-details table td {
+table th,
+table td {
   border: 1px solid #ddd;
   padding: 12px;
   text-align: left;
 }
-#table-details table th {
+table th {
   background-color: #4caf50;
   color: white;
 }
-#table-details table tbody tr:hover {
+table tbody tr:hover {
   background-color: #eee;
 }
 

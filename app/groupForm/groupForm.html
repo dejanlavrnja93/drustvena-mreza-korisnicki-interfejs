@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dodavanje i izmena grupa</title>
+        <link rel="stylesheet" href="../../dist/groupForm/groupForm.css">
+        <script src="groupForm.js" defer></script>
+    </head>
+    <body>
+        <nav class="navbar">
+            <a class="navbar-brand" href="../index.html">Drustvena mreža</a>
+
+            <div class="navbar-links">
+                <a href="../index.html">Pregled korisnika</a>
+                <a href="../groups/groups.html">Pregled grupa</a>
+            </div>
+        </nav>
+
+        <h1 id="form-title">Dodavanje grupa</h1>
+
+        <form id="group-form">
+            <label for="nazivGrupe">Naziv grupe:</label>
+            <input id="nazivGrupe" name="nazivGrupe" type="text" required>
+            <span id="nameError"></span>
+             </br>
+
+            <label for="datumOsnivanja">Datum osnivanja:</label>
+            <input id="datumOsnivanja" name="datumOsnivanja" type="date" required>
+            <span id="dateError"></span>
+
+            <p id="form-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button id="submitButton" type="submit">Sacuvaj grupu</button>
+                <button id="cancelButton" type="button">Odustani</button>
+            </div>
+        </form>
+    </body>
