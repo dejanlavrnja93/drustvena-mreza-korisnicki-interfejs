@@ -14,7 +14,7 @@ function initialize() {
     getNonGroupUsers();
 }
 
-// Dobavljanje korisnika koji pripadaju grupi
+
 function getGroupUsers() {
     fetch("http://localhost:5018/api/clanstva/" + grupaId)
         .then(response => {
@@ -29,16 +29,36 @@ function getGroupUsers() {
 
 // Dobavljanje korisnika koji nisu u grupi
 function getNonGroupUsers() {
-    fetch("http://localhost:5018/api/clanstva/" +
-        grupaId + "/korisnici-koji-nisu-u-grupi")
-        .then(response => {
+    fetch("http://localhost:5018/api/korisnici")
+        .then(function(response) {
             if (!response.ok) {
                 throw new Error("Greška: " + response.status);
             }
             return response.json();
         })
-        .then(korisnici => renderNonMembers(korisnici))
-        .catch(error => console.error(error));
+        .then(function(sviKorisnici) {
+
+            fetch("http://localhost:5018/api/clanstva/" + grupaId)
+                .then(function(response) {
+                    if (!response.ok) {
+                        throw new Error("Greška: " + response.status);
+                    }
+                    return response.json();
+                })
+                .then(function(clanoviGrupe) {
+
+                    let korisniciVanGrupe = sviKorisnici.filter(function(korisnik) {
+                        return !clanoviGrupe.some(function(clan) {
+                            return clan.id === korisnik.id;
+                        });
+                    });
+
+                    renderNonMembers(korisniciVanGrupe);
+                });
+        })
+        .catch(function(error) {
+            console.error(error);
+        });
 }
 
 // Prikaz članova grupe
