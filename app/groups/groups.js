@@ -14,7 +14,7 @@ function getAllGroups() {
         }
         return response.json();
     })
-    .then(groups => renderData(groups))
+    .then(rezultat => renderData(rezultat.data))
     .catch(error => {console.error('Error:', error.message); 
         let table =document.querySelector('table');
         if(table){

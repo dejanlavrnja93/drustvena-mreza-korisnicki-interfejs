@@ -23,7 +23,9 @@ function getGroupUsers() {
             }
             return response.json();
         })
-        .then(korisnici => renderMembers(korisnici))
+        .then(function({clanovi}) {
+            renderMembers(clanovi);
+        })
         .catch(error => console.error(error));
 }
 
@@ -36,7 +38,7 @@ function getNonGroupUsers() {
             }
             return response.json();
         })
-        .then(function(sviKorisnici) {
+        .then(function({ data: sviKorisnici }) {
 
             fetch("http://localhost:5018/api/clanstva/" + grupaId)
                 .then(function(response) {
@@ -45,7 +47,7 @@ function getNonGroupUsers() {
                     }
                     return response.json();
                 })
-                .then(function(clanoviGrupe) {
+                .then(function({clanovi: clanoviGrupe}) {
 
                     let korisniciVanGrupe = sviKorisnici.filter(function(korisnik) {
                         return !clanoviGrupe.some(function(clan) {
